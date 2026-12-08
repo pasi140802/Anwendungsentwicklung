@@ -171,6 +171,7 @@ Am Ende steht `Selbsttest bestanden`, sonst eine Meldung, woran es hakt.
 | Meldung oder Verhalten | Lösung |
 | --- | --- |
 | `port is already allocated` oder `address already in use` bei Port 8000 | Ein anderes Programm nutzt den Port. Weg A: in `docker-compose.yml` bei `app` die Zeile `"8000:8000"` in `"8001:8000"` ändern. Weg B: `--port 8001` verwenden. Dann <http://localhost:8001> öffnen. |
+| Docker: `unknown flag: --build` oder `docker: 'compose' is not a docker command` | Docker Compose fehlt (typisch bei Docker aus Homebrew oder Colima). Docker Desktop installieren, oder unter macOS `brew install docker-compose`, dann `mkdir -p ~/.docker/cli-plugins` und `ln -sfn "$(brew --prefix)/opt/docker-compose/bin/docker-compose" ~/.docker/cli-plugins/docker-compose`. Prüfen mit `docker compose version`. |
 | Docker: `Cannot connect to the Docker daemon` | Docker Desktop ist nicht gestartet. Starten und warten, bis „Engine running“ erscheint. |
 | `py` oder `python3.13` wird nicht gefunden | Python neu installieren; unter Windows den Haken „Add python.exe to PATH“ setzen und ein neues PowerShell-Fenster öffnen. |
 | `password authentication failed` | Benutzer oder Passwort in `DATABASE_URL` stimmen nicht mit der Datenbank überein. |
